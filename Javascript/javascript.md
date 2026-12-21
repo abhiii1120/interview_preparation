@@ -391,3 +391,334 @@ newGreet(); // abhinay from india, navi mumbai
 2. It remembers the specified `this` value.
 3. It can also remember some arguments.
 4. The function executes when you call the returned function.
+
+## 8. Types of Functions in JavaScript. Difference between Arrow and Regular Functions
+
+JavaScript has several ways to define and use functions.
+
+### 1. Function Declaration
+
+A function declared using the `function` keyword with a function name.
+
+**Example:**
+
+```javascript
+function greet() {
+  console.log("Hello user");
+}
+
+greet(); // Hello user
+```
+
+- Has a function name.
+- Supports hoisting.
+- Can be called before its declaration.
+
+**Example:**
+
+```javascript
+greet(); // Hello user
+
+function greet() {
+  console.log("Hello user");
+}
+```
+
+This works because function declarations are hoisted.
+
+### 2. Function Expression
+
+A function assigned to a variable.
+
+**Example:**
+
+```javascript
+const greet = function () {
+  console.log("hello world");
+};
+
+greet(); // hello world
+```
+
+- The variable declaration follows its own hoisting rules.
+- Cannot be called before the variable is initialized.
+
+### 3. Arrow Function
+
+Introduced in ES6 (2015). Arrow functions provide a shorter syntax for writing functions.
+
+**Example:**
+
+```javascript
+const greet = () => {
+  console.log("hello world");
+};
+
+greet();
+```
+
+For a single expression, we can use an implicit return.
+
+**Example:**
+
+```javascript
+const add = (a, b) => a + b;
+
+console.log(add(10, 20)); // 30
+```
+
+- Has a shorter syntax.
+- Does not have its own `this`.
+- Does not have its own `arguments` object.
+- Cannot be used as a constructor with `new`.
+
+### 4. Anonymous Function
+
+A function without a name.
+
+**Example:**
+
+```javascript
+setTimeout(function () {
+  console.log("hello world");
+}, 1000);
+```
+
+Here, the function passed to `setTimeout()` is anonymous. Anonymous functions are commonly used as callbacks.
+
+### 5. Named Function Expression
+
+A function expression with its own name.
+
+**Example:**
+
+```javascript
+const greet = function sayHello() {
+  console.log("hello world");
+};
+
+greet(); // hello world
+```
+
+- `greet` is the variable holding the function.
+- `sayHello` is the function's internal name.
+- `sayHello()` cannot normally be called from outside this function expression.
+
+### 6. Immediately Invoked Function Expression (IIFE)
+
+An IIFE is a function that executes immediately after it is created.
+
+**Example:**
+
+```javascript
+(function () {
+  console.log("run immediately");
+})();
+```
+
+**Why use an IIFE?**
+
+- To create a private scope.
+- To avoid polluting the global scope.
+- To execute initialization code immediately.
+
+### 7. Callback Function
+
+A callback is a function passed as an argument to another function so that it can be called by that function. Callbacks can be synchronous or asynchronous.
+
+**Example:**
+
+```javascript
+function greet(name) {
+  console.log(`hello ${name}`);
+}
+
+function processUser(callback) {
+  callback("abhinay");
+}
+
+processUser(greet); // hello abhinay
+```
+
+### 8. Higher-Order Function
+
+A higher-order function is a function that accepts another function as an argument or returns another function.
+
+**Example:**
+
+```javascript
+function calculate(a, b, operation) {
+  return operation(a, b);
+}
+
+function add(a, b) {
+  return a + b;
+}
+
+console.log(calculate(10, 5, add)); // 15
+```
+
+Other common examples include:
+- `map()`
+- `filter()`
+- `reduce()`
+
+### 9. Constructor Function
+
+A regular function used with the `new` keyword to create objects.
+
+**Example:**
+
+```javascript
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+const newPerson = new Person("abhinay", 10);
+console.log(newPerson.name); // abhinay
+```
+
+### 10. Generator Function
+
+A generator function can pause and resume its execution using `yield`.
+
+**Example:**
+
+```javascript
+function* numbers() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+const result = numbers();
+
+console.log(result.next()); // { value: 1, done: false }
+console.log(result.next()); // { value: 2, done: false }
+```
+
+Generator functions are useful for creating iterators and controlling sequences of execution.
+
+### Regular Function vs Arrow Function
+
+#### 1. Syntax Difference
+
+**Regular function:**
+
+```javascript
+function add(a, b) {
+  return a + b;
+}
+```
+
+**Arrow function:**
+
+```javascript
+const add = (a, b) => a + b;
+```
+
+Arrow functions provide a shorter syntax.
+
+#### 2. Difference in `this`
+
+- Regular functions have their own `this`, based on how they are called.
+- Arrow functions don't have their own `this`. They inherit it from their surrounding lexical scope.
+
+#### 3. Difference in `arguments`
+
+Regular functions have their own `arguments` object.
+
+**Example:**
+
+```javascript
+function show() {
+  console.log(arguments);
+}
+
+show(10, 20, 30); // [10, 20, 30]
+```
+
+Arrow functions don't have their own `arguments`.
+
+**Example:**
+
+```javascript
+const show = () => {
+  console.log(arguments);
+};
+
+show(10, 20, 30); // ReferenceError
+```
+
+This may result in a `ReferenceError` if there is no `arguments` binding in the surrounding scope.
+
+#### 4. Difference in Hoisting
+
+Regular function declarations are fully hoisted.
+
+**Example:**
+
+```javascript
+greet();
+
+function greet() {
+  console.log("hello");
+}
+```
+
+This works.
+
+Arrow functions are generally assigned to variables, so they follow the hoisting rules of those variables.
+
+**Example:**
+
+```javascript
+greet(); // ReferenceError
+
+const greet = () => {
+  console.log("Hello");
+};
+```
+
+#### 5. Can we use `new`?
+
+- Regular functions can be used as constructors.
+- Arrow functions cannot be used as constructors.
+
+#### 6. Can we use `call()`, `apply()`, and `bind()`?
+
+- We can use these three methods with regular functions.
+- We cannot use these three methods with arrow functions as they don't have their own `this`.
+
+#### 7. Difference in Return
+
+**Regular function:**
+
+```javascript
+function add(a, b) {
+  return a + b;
+}
+```
+
+**Arrow function:**
+
+```javascript
+const add = (a, b) => a + b;
+```
+
+Arrow functions can implicitly return an expression when braces are omitted.
+
+### When should you use which?
+
+**Use regular functions when:**
+- You need a constructor function.
+- You need dynamic `this`.
+- You need the `arguments` object.
+- You are defining an object method that relies on its own `this`.
+
+**Use arrow functions when:**
+- Writing callbacks.
+- Working with `map()`, `filter()`, and `reduce()`.
+- You want to preserve the surrounding `this`.
+- Writing short utility functions.

@@ -12,3 +12,4 @@ This repo is for topics and interview questions.
 5. [What is the difference between `==` and `===`?](./Javascript/javascript.md#5-what-is-the-difference-between--and-)
 6. [What are the different ways `this` is determined?](./Javascript/javascript.md#6-what-are-the-different-ways-this-is-determined)
 7. [Explain `call`, `apply`, and `bind`](./Javascript/javascript.md#7-explain-call-apply-and-bind)
+8. [Types of Functions in JavaScript. Difference between Arrow and Regular Functions](./Javascript/javascript.md#8-types-of-functions-in-javascript-difference-between-arrow-and-regular-functions)

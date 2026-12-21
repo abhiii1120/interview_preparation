@@ -308,10 +308,86 @@ user.greet(); // abhinay
 
 `greet()` is called as an object method. Therefore, `this` inside `greet()` refers to `user`. The arrow function inherits that same `this`.
 
-| Binding | When it happens | `this` refers to |
-| :--- | :--- | :--- |
-| Default | Regular function call | Global object or `undefined` |
-| Implicit | `object.method()` | Object before the dot |
-| Explicit | `call`, `apply`, `bind` | Explicitly supplied object |
-| Constructor | `new Function()` | Newly created object |
-| Arrow | Arrow function | Inherited lexical `this` |
+| Binding     | When it happens         | `this` refers to             |
+| :---------- | :---------------------- | :--------------------------- |
+| Default     | Regular function call   | Global object or `undefined` |
+| Implicit    | `object.method()`       | Object before the dot        |
+| Explicit    | `call`, `apply`, `bind` | Explicitly supplied object   |
+| Constructor | `new Function()`        | Newly created object         |
+| Arrow       | Arrow function          | Inherited lexical `this`     |
+
+## 7. Explain `call`, `apply`, and `bind`
+
+In JavaScript, `call()`, `apply()`, and `bind()` are methods used to explicitly set the value of `this` inside a function.
+
+### 1. `call()`
+
+The `call()` method invokes a function immediately and allows us to specify what `this` should refer to.
+
+**Example:**
+
+```javascript
+function greet(city, country) {
+  console.log(`${this.name} lives in ${country}, ${city}`);
+}
+
+const user = {
+  name: "abhinay",
+};
+
+greet.call(user, "navi mumbai", "india"); // abhinay lives in india, navi mumbai
+```
+
+**How does it work?**
+
+- `call()` sets `this` to `user`.
+- `city` receives `"navi mumbai"`.
+- `country` receives `"india"`.
+- The function executes immediately.
+
+### 2. `apply()`
+
+The `apply()` method works exactly like `call()`, but the main difference is how we pass arguments. `apply()` takes arguments as an array.
+
+**Example:**
+
+```javascript
+function greet(city, country) {
+  console.log(`${this.name} lives in ${country}, ${city}`);
+}
+
+const user = {
+  name: "abhinay",
+};
+
+greet.apply(user, ["navi mumbai", "india"]); // abhinay lives in india, navi mumbai
+```
+
+### 3. `bind()`
+
+The `bind()` method is different from `call()` and `apply()`. Instead of executing the function immediately, `bind()` returns a new function with `this` permanently associated with the specified object.
+
+**Example:**
+
+```javascript
+const user = {
+  name: "abhinay",
+};
+
+function greet(city, country) {
+  console.log(`${this.name} from ${country}, ${city}`);
+}
+
+const newGreet = greet.bind(user, "navi mumbai", "india");
+
+// function hasn't executed yet
+
+newGreet(); // abhinay from india, navi mumbai
+```
+
+**How does it work?**
+
+1. `bind()` creates a new function.
+2. It remembers the specified `this` value.
+3. It can also remember some arguments.
+4. The function executes when you call the returned function.

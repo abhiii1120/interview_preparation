@@ -11,3 +11,4 @@ This repo is for topics and interview questions.
 4. [Explain the event loop, call stack, microtask queue, and macrotask queue.](./Javascript/javascript.md#4-explain-the-event-loop-call-stack-microtask-queue-and-macrotask-queue)
 5. [What is the difference between `==` and `===`?](./Javascript/javascript.md#5-what-is-the-difference-between--and-)
 6. [What are the different ways `this` is determined?](./Javascript/javascript.md#6-what-are-the-different-ways-this-is-determined)
+7. [Explain `call`, `apply`, and `bind`](./Javascript/javascript.md#7-explain-call-apply-and-bind)

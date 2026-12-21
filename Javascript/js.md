@@ -100,3 +100,23 @@ The TDZ is the time between the declaration and initialization of `let` and `con
     console.log(a); // 10
 }
 ```
+
+## 3. What is a closure? Give a practical example.
+
+A closure is a function that remembers and has access to variables of the outer function even after outer function is finished executing.
+
+**Example:**
+```javascript
+function test(){
+    let a = 10;
+
+    return () => {
+        a++;
+        console.log(a);
+    }
+}
+
+let increment = test()
+increment()
+increment()
+```

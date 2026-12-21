@@ -148,3 +148,64 @@ The macrotask queue stores callbacks that are scheduled to execute later (e.g., 
 - `===` compares both type and value with no conversion, so `'5' === 5` is `false`.
 
 Always use `===`.
+
+## 6. What are the different ways this is determind?
+
+In Javascript, this refers to the execution context of the function. it's value depend on how the function is called.
+there are 5 important ways in which javascript determines the value of the this.
+ ### 1.Global Context(default binding)
+ when this is used outside the function, it is in the global scope.
+ for eg, console.log(this)
+ if we use this in browser in non-strict mode , it refers to the global window object.
+ in strict mode it refers to undefined.
+
+**Example:**
+```javascript
+console.log(this);
+```
+
+ ### 2.Implicit Binding (object method)
+ when a function is called as a method of an object, this refers to the object immediately before the dot.
+ **Example:**
+ ```javascript
+ const user = {
+    name:'abhinay',
+    greet : function()  {
+        console.log(this.name)
+    }
+};
+user.greet()
+ ```
+
+ ### 3.Explicit Binding(call,apply,bind)
+ We can manually decide what this should refer to using three methods.
+a.call()
+Calls a function immediately and passes arguments individually.
+**Example:**
+```javascript
+function greet(city){
+    console.log(this.name + " from " + city)
+}
+
+const user = {
+    name:'abhinay'
+}
+
+greet.call(user,'Navi mumbai'); // abhinay from Navi mumbai
+```
+b.apply()
+Works like call() but arguments are passed as an array.
+
+**Example:**
+```javascript
+function greet(city,country){
+    console.log(this.name + " from " + city + " " + country)
+}
+
+const user = {
+    name:'abhinay'
+}
+
+greet.apply(user,['Navi mumbai','india']); // abhinay from Navi mumbai
+```
+

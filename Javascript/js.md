@@ -141,3 +141,10 @@ The microtask queue stores higher-priority asynchronous callbacks (e.g., Promise
 
 ### Macrotask Queue
 The macrotask queue stores callbacks that are scheduled to execute later (e.g., `setInterval()`, `setTimeout()`, and DOM events).
+
+## 5. What is the difference between `==` and `===`?
+
+- `==` converts types before comparing, so `'5' == 5` is `true`.
+- `===` compares both type and value with no conversion, so `'5' === 5` is `false`.
+
+Always use `===`.

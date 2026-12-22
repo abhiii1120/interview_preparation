@@ -559,6 +559,7 @@ console.log(calculate(10, 5, add)); // 15
 ```
 
 Other common examples include:
+
 - `map()`
 - `filter()`
 - `reduce()`
@@ -712,13 +713,102 @@ Arrow functions can implicitly return an expression when braces are omitted.
 ### When should you use which?
 
 **Use regular functions when:**
+
 - You need a constructor function.
 - You need dynamic `this`.
 - You need the `arguments` object.
 - You are defining an object method that relies on its own `this`.
 
 **Use arrow functions when:**
+
 - Writing callbacks.
 - Working with `map()`, `filter()`, and `reduce()`.
 - You want to preserve the surrounding `this`.
 - Writing short utility functions.
+
+## 9. What is a Promise? What are its states?
+
+A Promise is an object in JavaScript that represents the eventual completion or failure of an asynchronous operation.
+
+**In simple words:**
+
+A Promise is like a commitment that JavaScript will give you a result in the future—either:
+- A successful result.
+- An error or failure.
+
+For example, imagine ordering food online:
+1. You place an order.
+2. The restaurant starts preparing it.
+3. Your order is either delivered successfully or canceled.
+
+### 1. What are the three states of a Promise?
+
+A Promise has three states:
+
+1. **Pending:** Initial state. The asynchronous operation is still in progress; it has not succeeded or failed yet.
+2. **Fulfilled:** The asynchronous operation completed successfully, and the Promise has a result.
+3. **Rejected:** The asynchronous operation failed, and the Promise has a rejection reason.
+
+### 2. How to create a Promise?
+
+We create a Promise using the `Promise` constructor.
+
+**Example:**
+
+```javascript
+const promise = new Promise((resolve, reject) => {
+  let success = true;
+
+  if (success) {
+    resolve("Operation successful");
+  } else {
+    reject("Operation failed");
+  }
+});
+```
+
+There are two important functions:
+- `resolve()` — fulfills the Promise.
+- `reject()` — rejects the Promise.
+
+### 3. How to consume a Promise?
+
+We generally use three methods:
+
+- **a. `then()`:** `then()` executes when the Promise is fulfilled.
+- **b. `catch()`:** `catch()` handles Promise rejection.
+- **c. `finally()`:** `finally()` executes when the Promise settles, regardless of whether it was fulfilled or rejected.
+
+**Example:**
+
+```javascript
+fetch("https://jsonplaceholder.typicode.com/user/1")
+  .then((response) => response.json())
+  .then((data) => {
+    console.log(data);
+  })
+  .catch((error) => {
+    console.log(error);
+  })
+  .finally(() => {
+    console.log("Request completed");
+  });
+```
+
+**Here's what happens:**
+
+1. `fetch()` returns a Promise.
+2. When the response arrives, the Promise fulfills with a `Response` object.
+3. `response.json()` returns another Promise.
+4. When JSON parsing completes, the next `then()` receives the data.
+5. If an error occurs, `catch()` handles the rejection.
+6. `finally()` executes when the chain settles.
+
+### 4. Promise Methods
+
+| Method | Purpose |
+| :--- | :--- |
+| `Promise.all()` | Waits for all Promises to fulfill; rejects if one rejects. |
+| `Promise.allSettled()` | Waits for all Promises to settle. |
+| `Promise.race()` | Settles with the first Promise to settle. |
+| `Promise.any()` | Fulfills with the first fulfilled Promise; rejects if all reject. |

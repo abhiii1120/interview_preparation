@@ -13,3 +13,4 @@ This repo is for topics and interview questions.
 6. [What are the different ways `this` is determined?](./Javascript/javascript.md#6-what-are-the-different-ways-this-is-determined)
 7. [Explain `call`, `apply`, and `bind`](./Javascript/javascript.md#7-explain-call-apply-and-bind)
 8. [Types of Functions in JavaScript. Difference between Arrow and Regular Functions](./Javascript/javascript.md#8-types-of-functions-in-javascript-difference-between-arrow-and-regular-functions)
+9. [What is a Promise? What are its states?](./Javascript/javascript.md#9-what-is-a-promise-what-are-its-states)

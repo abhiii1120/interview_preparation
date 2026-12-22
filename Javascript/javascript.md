@@ -1018,3 +1018,179 @@ This is the most important table to remember for interviews.
 | `Promise.allSettled()` | All Promises settle | Does not reject due to input rejection |
 | `Promise.race()` | First Promise to settle | First settled Promise rejects |
 | `Promise.any()` | First fulfillment | All Promises reject |
+
+## 12. What is destructuring? What are the spread and rest operators?
+
+### 1. Destructuring
+
+Destructuring is a JavaScript feature that allows you to extract values from arrays or properties from objects and store them in variables.
+
+#### a. Array Destructuring
+
+**Example:**
+
+```javascript
+const arr = [10, 20, 30];
+
+const a = arr[0];
+const b = arr[1];
+const c = arr[2];
+
+console.log(a, b, c); // 10 20 30
+```
+
+Using destructuring:
+
+```javascript
+const arr = [10, 20, 30];
+
+const [a, b, c] = arr;
+
+console.log(a, b, c); // 10 20 30
+```
+
+Much cleaner!
+
+#### b. Object Destructuring
+
+**Example:**
+
+```javascript
+const obj = {
+  name: "abhi",
+  age: 22,
+};
+
+const name = obj.name;
+const age = obj.age;
+
+console.log(name, age);
+```
+
+Now with destructuring:
+
+```javascript
+const obj = {
+  name: "abhi",
+  age: 22,
+};
+
+const { name, age } = obj;
+
+console.log(name, age);
+```
+
+### 2. Spread Operator (`...`)
+
+The spread operator expands an iterable (like an array or string) or an object's enumerable properties into individual elements or properties. Think of it as unpacking.
+
+#### a. Copying an Array
+
+**Example:**
+
+```javascript
+const arr1 = [1, 2, 3];
+
+const arr2 = [...arr1];
+console.log(arr2); // [1, 2, 3]
+```
+
+#### b. Combining Arrays
+
+**Example:**
+
+```javascript
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+
+const arr3 = [...arr1, ...arr2];
+console.log(arr3); // [1, 2, 3, 4, 5, 6]
+```
+
+#### c. Adding Elements to an Array
+
+**Example:**
+
+```javascript
+const arr = [1, 2, 3];
+
+const result = [0, ...arr, 4];
+console.log(result); // [0, 1, 2, 3, 4]
+```
+
+#### d. Copying Objects
+
+**Example:**
+
+```javascript
+const user = {
+  name: "abhinay",
+  age: 22,
+};
+
+const newUser = { ...user };
+console.log(newUser); // { name: 'abhinay', age: 22 }
+```
+
+### 3. Rest Operator (`...`)
+
+The rest operator collects multiple values and combines them into a single array or object. Think of it as packing.
+
+#### a. Rest in Array Destructuring
+
+**Example:**
+
+```javascript
+const arr = [10, 20, 30, 40, 50];
+
+const [first, second, ...rest] = arr;
+
+console.log(first); // 10
+console.log(second); // 20
+console.log(rest); // [30, 40, 50]
+```
+
+Here, `...rest` collects all the remaining array elements into a new array.
+
+#### b. Rest in Object Destructuring
+
+**Example:**
+
+```javascript
+const user = {
+  name: "abhinay",
+  age: 22,
+  city: "mumbai",
+  country: "india",
+};
+
+const { name, ...rest } = user;
+
+console.log(name); // abhinay
+console.log(rest); // { age: 22, city: 'mumbai', country: 'india' }
+```
+
+#### c. Rest in Function Parameters
+
+**Example:**
+
+```javascript
+function sum(...nums) {
+  let total = 0;
+
+  for (let num of nums) {
+    total += num;
+  }
+
+  return total;
+}
+
+console.log(sum(10, 20)); // 30
+console.log(sum(10, 20, 30)); // 60
+```
+
+| Feature | Purpose | Common Usage |
+| :--- | :--- | :--- |
+| Destructuring | Extract values | Arrays and objects |
+| Spread | Expand values | Copying and merging |
+| Rest | Collect values | Function parameters and destructuring |

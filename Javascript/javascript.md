@@ -901,3 +901,120 @@ Here, both operations start without waiting for one another, and `Promise.all()`
 4. `try...catch` handles errors when using `await`.
 5. `async`/`await` is built on top of Promises; it does not replace them.
 6. `Promise.all()` is useful when multiple independent asynchronous operations can run in parallel.
+
+## 11. Difference between `Promise.all()`, `Promise.allSettled()`, `Promise.race()`, and `Promise.any()`
+
+These four are important static methods of the JavaScript `Promise` object. They help us handle multiple Promises at the same time. The main difference is how they behave when Promises fulfill or reject.
+
+### 1. `Promise.all()`
+
+`Promise.all()` waits for all Promises to fulfill.
+
+- If all Promises fulfill, it returns an array of their resolved values.
+- If even one Promise rejects, the entire `Promise.all()` rejects immediately.
+- The result array maintains the original input order.
+
+**Example:**
+
+```javascript
+const p1 = Promise.resolve("Apple");
+const p2 = Promise.resolve("Banana");
+const p3 = Promise.resolve("Mango");
+
+Promise.all([p1, p2, p3])
+  .then((result) => {
+    console.log(result);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+```
+
+**Output:**
+```text
+["Apple", "Banana", "Mango"]
+```
+
+**Example:**
+
+```javascript
+const p1 = Promise.resolve("Apple");
+const p2 = Promise.reject("Banana");
+const p3 = Promise.resolve("Mango");
+
+Promise.all([p1, p2, p3])
+  .then((result) => {
+    console.log(result);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+```
+
+**Output:**
+```text
+Banana
+```
+
+The entire operation rejects because one Promise rejected. We use this when all operations must succeed to continue.
+
+**Example:** Fetching user details, orders, and payment information when you need all three results.
+
+### 2. `Promise.allSettled()`
+
+`Promise.allSettled()` waits until every Promise has settled, regardless of whether it fulfilled or rejected.
+
+- It waits for Promises to finish.
+- It never rejects because an input Promise rejects.
+- It returns an array containing the status and value or rejection reason for each Promise.
+
+**Example:**
+
+```javascript
+const p1 = Promise.resolve("Apple");
+const p2 = Promise.reject("Banana");
+const p3 = Promise.resolve("Mango");
+
+Promise.allSettled([p1, p2, p3]).then((result) => {
+  console.log(result);
+});
+```
+
+**Output:**
+```javascript
+[
+  { status: "fulfilled", value: "Apple" },
+  { status: "rejected", reason: "Banana" },
+  { status: "fulfilled", value: "Mango" },
+]
+```
+
+Even though one Promise rejected, we received results for all three. We use this when we want the results of every operation, even if some fail.
+
+**Example:** Sending notifications to multiple users and checking which notifications succeeded or failed.
+
+### 3. `Promise.race()`
+
+`Promise.race()` settles as soon as the first input Promise settles. It doesn't matter whether that Promise fulfills or rejects.
+
+- First fulfilled Promise → `race` fulfills.
+- First rejected Promise → `race` rejects.
+
+### 4. `Promise.any()`
+
+`Promise.any()` fulfills as soon as the first input Promise fulfills.
+
+- It ignores rejected Promises while waiting for a successful one.
+- If at least one Promise fulfills, it returns the first fulfillment value.
+- If all Promises reject, it rejects with an `AggregateError`.
+
+### 5. Main Differences at a Glance
+
+This is the most important table to remember for interviews.
+
+| Method | Waits for | Rejects when |
+| :--- | :--- | :--- |
+| `Promise.all()` | All fulfillments | Any one rejects |
+| `Promise.allSettled()` | All Promises settle | Does not reject due to input rejection |
+| `Promise.race()` | First Promise to settle | First settled Promise rejects |
+| `Promise.any()` | First fulfillment | All Promises reject |

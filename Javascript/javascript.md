@@ -733,10 +733,12 @@ A Promise is an object in JavaScript that represents the eventual completion or 
 **In simple words:**
 
 A Promise is like a commitment that JavaScript will give you a result in the future—either:
+
 - A successful result.
 - An error or failure.
 
 For example, imagine ordering food online:
+
 1. You place an order.
 2. The restaurant starts preparing it.
 3. Your order is either delivered successfully or canceled.
@@ -768,6 +770,7 @@ const promise = new Promise((resolve, reject) => {
 ```
 
 There are two important functions:
+
 - `resolve()` — fulfills the Promise.
 - `reject()` — rejects the Promise.
 
@@ -806,9 +809,95 @@ fetch("https://jsonplaceholder.typicode.com/user/1")
 
 ### 4. Promise Methods
 
-| Method | Purpose |
+| Method                 | Purpose                                                           |
+| :--------------------- | :---------------------------------------------------------------- |
+| `Promise.all()`        | Waits for all Promises to fulfill; rejects if one rejects.        |
+| `Promise.allSettled()` | Waits for all Promises to settle.                                 |
+| `Promise.race()`       | Settles with the first Promise to settle.                         |
+| `Promise.any()`        | Fulfills with the first fulfilled Promise; rejects if all reject. |
+
+## 10. Explain `async`/`await` and how it relates to Promises.
+
+`async`/`await` is a modern JavaScript syntax that makes working with Promises easier and more readable. It allows you to write asynchronous code that looks similar to synchronous code.
+
+### 1. What is `async`?
+
+The `async` keyword is used before the function declaration to make that function return a Promise.
+
+**Example:**
+
+```javascript
+async function greet() {
+  console.log("hello");
+}
+
+console.log(greet()); // Promise { 'Hello!' }
+```
+
+### 2. What is `await`?
+
+The `await` keyword is used inside an `async` function to wait for a Promise to settle. If the Promise fulfills, `await` gives you its resolved value.
+
+**Example:**
+
+```javascript
+function getData() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("data");
+    }, 2000);
+  });
+}
+
+async function displayData() {
+  const result = await getData();
+  console.log(result);
+}
+
+displayData(); // data
+```
+
+The main difference is the syntax:
+
+| Promises | `async`/`await` |
 | :--- | :--- |
-| `Promise.all()` | Waits for all Promises to fulfill; rejects if one rejects. |
-| `Promise.allSettled()` | Waits for all Promises to settle. |
-| `Promise.race()` | Settles with the first Promise to settle. |
-| `Promise.any()` | Fulfills with the first fulfilled Promise; rejects if all reject. |
+| Uses `.then()` | Uses `await` |
+| Uses `.catch()` | Commonly uses `try...catch` |
+| Can involve chained callbacks | Reads more like sequential code |
+| Returns a Promise from async operations | An `async` function always returns a Promise |
+
+### 3. Sequential vs Parallel Execution
+
+**Sequential:**
+
+```javascript
+async function getData() {
+  const user = await getUser();
+  const posts = await getPosts();
+
+  console.log(user, posts);
+}
+```
+
+Here, `getPosts()` starts only after `getUser()` finishes.
+
+**Parallel:**
+
+```javascript
+async function getData() {
+  const [user, posts] = await Promise.all([getUser(), getPosts()]);
+
+  console.log(user, posts);
+}
+```
+
+Here, both operations start without waiting for one another, and `Promise.all()` waits for both to fulfill.
+
+### 4. Important Interview Points
+
+1. An `async` function always returns a Promise.
+2. `await` can be used inside an `async` function.
+3. `await` waits for a Promise to settle and gives its fulfillment value or throws its rejection reason.
+4. `try...catch` handles errors when using `await`.
+5. `async`/`await` is built on top of Promises; it does not replace them.
+6. `Promise.all()` is useful when multiple independent asynchronous operations can run in parallel.

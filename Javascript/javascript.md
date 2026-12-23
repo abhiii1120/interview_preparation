@@ -1533,3 +1533,106 @@ nums.forEach((num) => {
 3
 4
 ```
+
+## 17. What is Debouncing? What is Throttling? Where have you used them?
+
+Both debouncing and throttling are JavaScript techniques used to control how frequently a function executes, especially when events happen repeatedly.
+
+For example:
+- Typing in a search box
+- Scrolling a webpage
+- Resizing a browser window
+- Clicking a button repeatedly
+
+The main difference is when the function executes.
+
+### 1. Debouncing
+
+Debouncing means executing a function only after a specified amount of time has passed since the last event. If the event happens again before the timer finishes, the timer resets.
+
+**Example: Search Box**
+
+Imagine a user types `JavaScript`. Without debouncing, an API request might happen for every keystroke. With debouncing, the API request happens only after the user stops typing for 500 milliseconds.
+
+**Example:**
+
+```javascript
+function debounce(callback, delay) {
+  let timer;
+
+  return function (...args) {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      callback.apply(this, args);
+    }, delay);
+  };
+}
+
+function search(query) {
+  console.log("Searching:", query);
+}
+
+const debouncedSearch = debounce(search, 500);
+
+debouncedSearch("JavaScript");
+```
+
+**Real-world use cases:**
+- Search suggestions while typing.
+- Form validation after the user finishes typing.
+- Checking username availability.
+- Saving text after the user stops editing.
+
+### 2. Throttling
+
+Throttling means executing a function at most once during a specified time interval, even if the event happens many times.
+
+**Example: Scroll Event**
+
+Imagine a user continuously scrolls a webpage. The `scroll` event can fire many times per second. With throttling, we can execute our function at most once every 500 milliseconds.
+
+**Example:**
+
+```javascript
+function throttle(callback, delay) {
+  let lastTime = 0;
+
+  return function (...args) {
+    const now = Date.now();
+
+    if (now - lastTime >= delay) {
+      lastTime = now;
+      callback.apply(this, args);
+    }
+  };
+}
+
+function handleScroll() {
+  console.log("Scroll event handled");
+}
+
+const throttledScroll = throttle(handleScroll, 500);
+
+window.addEventListener("scroll", throttledScroll);
+```
+
+**Real-world use cases:**
+- Handling scroll events.
+- Tracking mouse movement.
+- Updating window resize calculations.
+- Limiting repeated button actions.
+
+### 3. Difference between Debouncing and Throttling
+
+| Feature | Debouncing | Throttling |
+| :--- | :--- | :--- |
+| Meaning | Runs after events stop | Runs at controlled intervals |
+| Execution | After a delay from the last event | At most once per interval |
+| Timer | Resets on each event | Doesn't reset on each event |
+| Best use | Search input | Scroll events |
+| Example delay | 500 ms after typing stops | Once every 500 ms |
+
+**Easy way to remember:**
+- Debouncing = Wait until the user stops.
+- Throttling = Allow execution only at controlled intervals.

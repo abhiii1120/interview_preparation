@@ -21,3 +21,4 @@ This repo is for topics and interview questions.
 14. [What is prototypal inheritance in JavaScript?](./Javascript/javascript.md#14-what-is-prototypal-inheritance-in-javascript)
 15. [What are higher-order functions? Name some array methods that are higher-order functions.](./Javascript/javascript.md#15-what-are-higher-order-functions-name-some-array-methods-that-are-higher-order-functions)
 16. [What is the difference between `map`, `filter`, `reduce`, and `forEach`?](./Javascript/javascript.md#16-what-is-the-difference-between-map-filter-reduce-and-foreach)
+17. [What is Debouncing? What is Throttling? Where have you used them?](./Javascript/javascript.md#17-what-is-debouncing-what-is-throttling-where-have-you-used-them)

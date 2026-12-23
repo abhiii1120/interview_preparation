@@ -22,3 +22,4 @@ This repo is for topics and interview questions.
 15. [What are higher-order functions? Name some array methods that are higher-order functions.](./Javascript/javascript.md#15-what-are-higher-order-functions-name-some-array-methods-that-are-higher-order-functions)
 16. [What is the difference between `map`, `filter`, `reduce`, and `forEach`?](./Javascript/javascript.md#16-what-is-the-difference-between-map-filter-reduce-and-foreach)
 17. [What is Debouncing? What is Throttling? Where have you used them?](./Javascript/javascript.md#17-what-is-debouncing-what-is-throttling-where-have-you-used-them)
+18. [What is Currying in JavaScript?](./Javascript/javascript.md#18-what-is-currying-in-javascript)

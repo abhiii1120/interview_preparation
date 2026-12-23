@@ -1636,3 +1636,58 @@ window.addEventListener("scroll", throttledScroll);
 **Easy way to remember:**
 - Debouncing = Wait until the user stops.
 - Throttling = Allow execution only at controlled intervals.
+
+## 18. What is Currying in JavaScript?
+
+Currying is a technique in JavaScript where we convert a function that takes multiple arguments into a sequence of functions, each taking one argument at a time. In simple words, instead of passing all arguments at once, we pass them one by one.
+
+### 1. Normal Function vs Curried Function
+
+**Example:**
+
+```javascript
+function abc(a, b, c) {
+  return a + b + c;
+}
+
+abc(1, 2, 3); // 6
+```
+
+**Example:**
+
+```javascript
+function add(a) {
+  return function (b) {
+    return function (c) {
+      return a + b + c;
+    };
+  };
+}
+
+console.log(add(1)(2)(3)); // 6
+```
+
+### 2. Advantages of Currying
+
+1. **Code reusability:** Create reusable functions with preset arguments.
+2. **Avoid repetition:** Don't need to pass the same configuration repeatedly.
+3. **Function composition:** Makes it easier to combine smaller functions.
+4. **Clean code:** Can make certain operations easier to organize.
+
+**Example:**
+
+```javascript
+function calculateTax(taxRate) {
+  return function (price) {
+    return price + (price * taxRate) / 100;
+  };
+}
+
+const gst18 = calculateTax(18);
+const gst5 = calculateTax(5);
+
+console.log(gst18(1000)); // 1180
+console.log(gst5(1000)); // 1050
+```
+
+**Summary:** Currying is a JavaScript technique in which a function that accepts multiple arguments is transformed into a sequence of functions, each accepting a single argument. It helps with code reusability, avoiding repetition, and creating specialized functions.

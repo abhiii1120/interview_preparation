@@ -17,3 +17,4 @@ This repo is for topics and interview questions.
 10. [Explain `async`/`await` and how it relates to Promises.](./Javascript/javascript.md#10-explain-asyncawait-and-how-it-relates-to-promises)
 11. [Difference between `Promise.all()`, `Promise.allSettled()`, `Promise.race()`, and `Promise.any()`](./Javascript/javascript.md#11-difference-between-promiseall-promiseallsettled-promiserace-and-promiseany)
 12. [What is destructuring? What are the spread and rest operators?](./Javascript/javascript.md#12-what-is-destructuring-what-are-the-spread-and-rest-operators)
+13. [What is the difference between shallow copy and deep copy? How do you deep clone an object?](./Javascript/javascript.md#13-what-is-the-difference-between-shallow-copy-and-deep-copy-how-do-you-deep-clone-an-object)

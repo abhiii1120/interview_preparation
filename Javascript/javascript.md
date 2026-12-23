@@ -859,11 +859,11 @@ displayData(); // data
 
 The main difference is the syntax:
 
-| Promises | `async`/`await` |
-| :--- | :--- |
-| Uses `.then()` | Uses `await` |
-| Uses `.catch()` | Commonly uses `try...catch` |
-| Can involve chained callbacks | Reads more like sequential code |
+| Promises                                | `async`/`await`                              |
+| :-------------------------------------- | :------------------------------------------- |
+| Uses `.then()`                          | Uses `await`                                 |
+| Uses `.catch()`                         | Commonly uses `try...catch`                  |
+| Can involve chained callbacks           | Reads more like sequential code              |
 | Returns a Promise from async operations | An `async` function always returns a Promise |
 
 ### 3. Sequential vs Parallel Execution
@@ -931,6 +931,7 @@ Promise.all([p1, p2, p3])
 ```
 
 **Output:**
+
 ```text
 ["Apple", "Banana", "Mango"]
 ```
@@ -952,6 +953,7 @@ Promise.all([p1, p2, p3])
 ```
 
 **Output:**
+
 ```text
 Banana
 ```
@@ -981,12 +983,13 @@ Promise.allSettled([p1, p2, p3]).then((result) => {
 ```
 
 **Output:**
+
 ```javascript
 [
   { status: "fulfilled", value: "Apple" },
   { status: "rejected", reason: "Banana" },
   { status: "fulfilled", value: "Mango" },
-]
+];
 ```
 
 Even though one Promise rejected, we received results for all three. We use this when we want the results of every operation, even if some fail.
@@ -1012,12 +1015,12 @@ Even though one Promise rejected, we received results for all three. We use this
 
 This is the most important table to remember for interviews.
 
-| Method | Waits for | Rejects when |
-| :--- | :--- | :--- |
-| `Promise.all()` | All fulfillments | Any one rejects |
-| `Promise.allSettled()` | All Promises settle | Does not reject due to input rejection |
-| `Promise.race()` | First Promise to settle | First settled Promise rejects |
-| `Promise.any()` | First fulfillment | All Promises reject |
+| Method                 | Waits for               | Rejects when                           |
+| :--------------------- | :---------------------- | :------------------------------------- |
+| `Promise.all()`        | All fulfillments        | Any one rejects                        |
+| `Promise.allSettled()` | All Promises settle     | Does not reject due to input rejection |
+| `Promise.race()`       | First Promise to settle | First settled Promise rejects          |
+| `Promise.any()`        | First fulfillment       | All Promises reject                    |
 
 ## 12. What is destructuring? What are the spread and rest operators?
 
@@ -1189,8 +1192,174 @@ console.log(sum(10, 20)); // 30
 console.log(sum(10, 20, 30)); // 60
 ```
 
-| Feature | Purpose | Common Usage |
-| :--- | :--- | :--- |
-| Destructuring | Extract values | Arrays and objects |
-| Spread | Expand values | Copying and merging |
-| Rest | Collect values | Function parameters and destructuring |
+| Feature       | Purpose        | Common Usage                          |
+| :------------ | :------------- | :------------------------------------ |
+| Destructuring | Extract values | Arrays and objects                    |
+| Spread        | Expand values  | Copying and merging                   |
+| Rest          | Collect values | Function parameters and destructuring |
+
+## 13. What is the difference between shallow copy and deep copy? How do you deep clone an object?
+
+### 1. Shallow Copy
+
+A shallow copy creates a new object, but nested objects are still referenced from the original object.
+
+**In simple words:**
+
+- The outer object is copied.
+- Nested objects are not independently copied.
+- Changes to nested objects affect both the original and copied objects.
+
+**Example:**
+
+```javascript
+const user1 = {
+  name: "abhinay",
+  address: {
+    city: "navi mumbai",
+  },
+};
+
+const user2 = { ...user1 };
+
+user2.name = "blazeyy";
+user2.address.city = "thane";
+
+console.log(user1.name); // abhinay
+console.log(user1.address.city); // thane
+```
+
+Because `{ ...user1 }` creates a new outer object, both objects reference the same nested `address` object.
+
+**Common ways to create a shallow copy:**
+
+```javascript
+const copy1 = { ...original }; // using spread operator
+const copy2 = Object.assign({}, original); // using Object.assign()
+const copy3 = [...originalArray]; // using array spread
+const copy4 = originalArray.slice(); // using slice()
+```
+
+All of these create shallow copies.
+
+### 2. Deep Copy
+
+A deep copy creates a completely independent copy of an object, including its nested objects.
+
+**In simple words:**
+
+- The outer object is copied.
+- Nested objects are also copied.
+- Changes to the copied object do not affect the original.
+
+**Example:**
+
+```javascript
+const user1 = {
+  name: "Abhinay",
+  address: {
+    city: "Navi mumbai",
+  },
+};
+
+const user2 = structuredClone(user1);
+
+user2.address.city = "Pune";
+
+console.log(user1.address.city); // Navi mumbai
+console.log(user2.address.city); // Pune
+```
+
+### 3. How to deep clone an object?
+
+#### a. `structuredClone()`
+
+JavaScript provides a built-in method called `structuredClone()`.
+
+**Example:**
+
+```javascript
+const original = {
+  name: "abhinay",
+  address: {
+    city: "Mumbai",
+  },
+  hobbies: ["coding", "reading"],
+};
+
+const copy = structuredClone(original);
+
+copy.address.city = "Pune";
+copy.hobbies.push("gaming");
+
+console.log(original.address.city); // Mumbai
+console.log(original.hobbies); // ["coding", "reading"]
+```
+
+- Supports nested objects.
+- Supports arrays.
+- Supports circular references.
+- Supports several built-in types, such as `Date`, `Map`, and `Set`.
+- It does not support every JavaScript value. For example, functions and DOM nodes cannot be cloned using it.
+
+#### b. `JSON.parse()` and `JSON.stringify()`
+
+This is an older technique.
+
+**Example:**
+
+```javascript
+const original = {
+  name: "Abhinay",
+  address: {
+    city: "Navi mumbai",
+  },
+};
+
+const clone = JSON.parse(JSON.stringify(original));
+
+clone.address.city = "Pune";
+
+console.log(original.address.city); // Navi mumbai
+console.log(clone.address.city); // Pune
+```
+
+**How does it work?**
+
+- `JSON.stringify()` converts the object into a JSON string.
+- `JSON.parse()` converts that string back into a new object.
+- The new object has independently copied nested data.
+
+**Limitations:**
+
+It does not preserve:
+- `undefined` values.
+- Functions.
+- `Symbol` properties.
+- Dates as `Date` objects (they become strings).
+- `Map` and `Set` objects.
+- Circular references.
+
+#### c. Manual Deep Cloning
+
+**Example:**
+
+```javascript
+function deepClone(obj) {
+  if (obj === null || typeof obj !== "object") {
+    return obj;
+  }
+
+  const cloneObj = Array.isArray(obj) ? [] : {};
+
+  for (let key in obj) {
+    cloneObj[key] = deepClone(obj[key]);
+  }
+
+  return cloneObj;
+}
+```
+
+This simple implementation is for basic objects and arrays. It doesn't correctly handle every JavaScript type, circular references, or special property descriptors. For general-purpose cloning, prefer `structuredClone()` when appropriate.
+
+**Summary:** A shallow copy creates a new outer object but shares references to nested objects with the original. A deep copy creates independent copies of nested objects as well. In JavaScript, we can create shallow copies using the spread operator or `Object.assign()`. For deep cloning, we can use `structuredClone()`, which is preferred for supported data types. `JSON.parse(JSON.stringify())` is another option, but it has limitations with functions, `undefined`, `Date`, `Map`, `Set`, and circular references.

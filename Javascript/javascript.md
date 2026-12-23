@@ -1363,3 +1363,58 @@ function deepClone(obj) {
 This simple implementation is for basic objects and arrays. It doesn't correctly handle every JavaScript type, circular references, or special property descriptors. For general-purpose cloning, prefer `structuredClone()` when appropriate.
 
 **Summary:** A shallow copy creates a new outer object but shares references to nested objects with the original. A deep copy creates independent copies of nested objects as well. In JavaScript, we can create shallow copies using the spread operator or `Object.assign()`. For deep cloning, we can use `structuredClone()`, which is preferred for supported data types. `JSON.parse(JSON.stringify())` is another option, but it has limitations with functions, `undefined`, `Date`, `Map`, `Set`, and circular references.
+
+## 14. What is prototypal inheritance in JavaScript?
+
+Prototypal inheritance is a mechanism in JavaScript through which one object can access the properties and methods of another object. In simple words, an object can inherit functionality from another object without having to copy all its properties and methods. JavaScript uses something called a prototype to achieve this.
+
+### 1. What is a prototype?
+
+Every JavaScript object has an internal link to another object called its prototype (unless its prototype is `null`). If an object doesn't have a particular property or method, JavaScript looks for it in its prototype.
+
+**Example:**
+
+```javascript
+const person = {
+  greet: () => {
+    console.log("hello");
+  },
+  age: 22,
+};
+
+const user = {
+  name: "Abhinay",
+};
+
+Object.setPrototypeOf(user, person);
+console.log(Object.getPrototypeOf(user)); // { age: 22, greet: [Function: greet] }
+console.log(user.age); // 22
+```
+
+**How does it work?**
+
+- JavaScript checks that `user` doesn't have a `greet` method.
+- Then JavaScript checks the prototype of `user`.
+- It finds `greet()` inside `person`.
+- It executes the method.
+
+This is called prototypal inheritance.
+
+### 2. Understanding the Prototype Chain
+
+JavaScript follows a process called the prototype chain. When you access a property, JavaScript searches in this order:
+
+1. First, it checks the object itself.
+2. If the property isn't found, it checks its prototype.
+3. If it isn't found there, it checks the prototype's prototype.
+4. This continues until the property is found or the chain reaches `null`.
+
+### 3. Difference between `__proto__` and `prototype`
+
+This is a very common JavaScript interview question.
+
+| `__proto__` | `prototype` |
+| :--- | :--- |
+| Exists on objects through inheritance from `Object.prototype` (as a legacy accessor) | Property of constructor functions |
+| Refers to an object's prototype | Used as the prototype for objects created with `new` |
+| Used to access an object's prototype | Used to define shared methods and properties |

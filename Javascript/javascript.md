@@ -1464,3 +1464,72 @@ The most commonly used higher-order array functions are:
 - `forEach()`
 - `find()`
 
+## 16. What is the difference between `map`, `filter`, `reduce`, and `forEach`?
+
+All four are JavaScript array methods that execute a callback function for each element. The main difference is what they return and what they are used for:
+
+| Method | Purpose | Returns |
+| :--- | :--- | :--- |
+| `map()` | Transform each element | A new array |
+| `filter()` | Select elements that match a condition | A new array |
+| `reduce()` | Combine elements into one result | A single accumulated value |
+| `forEach()` | Perform an action for each element | `undefined` |
+
+### 1. `map()` - Transform Elements
+
+Use `map()` when you want to change every element and create a new array.
+
+**Example:**
+
+```javascript
+const nums = [1, 2, 3, 4];
+const result = nums.map((num) => num * 2);
+console.log(result);
+```
+
+### 2. `filter()` - Select Elements
+
+Use `filter()` when you want only elements that satisfy a condition.
+
+**Example:**
+
+```javascript
+const nums = [1, 2, 3, 4, 5, 6];
+const result = nums.filter((num) => num % 2 === 0);
+console.log(result); // [2, 4, 6]
+```
+
+### 3. `reduce()` - Calculate a Single Result
+
+Use `reduce()` when you want to combine all array elements into one value.
+
+**Example:**
+
+```javascript
+const nums = [1, 2, 3, 4];
+const result = nums.reduce((total, num) => {
+  return total + num;
+}, 0);
+console.log(result); // 10
+```
+
+### 4. `forEach()` - Perform an Action
+
+Use `forEach()` when you want to execute some operation for every element without creating a new array.
+
+**Example:**
+
+```javascript
+const nums = [1, 2, 3, 4];
+nums.forEach((num) => {
+  console.log(num);
+});
+```
+
+**Output:**
+```text
+1
+2
+3
+4
+```

@@ -1691,3 +1691,127 @@ console.log(gst5(1000)); // 1050
 ```
 
 **Summary:** Currying is a JavaScript technique in which a function that accepts multiple arguments is transformed into a sequence of functions, each accepting a single argument. It helps with code reusability, avoiding repetition, and creating specialized functions.
+
+## 19. What is Event Bubbling, Event Capturing, and Event Delegation in JavaScript?
+
+### 1. Event Bubbling
+
+Event bubbling means when an event occurs on a child element, that event travels upward from the child to parent elements.
+
+```html
+<div id="parent">
+  <div id="child">
+    <button id="button">Click Me</button>
+  </div>
+</div>
+```
+
+```javascript
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+const button = document.getElementById("button");
+
+parent.addEventListener("click", () => {
+  console.log("Parent clicked");
+});
+
+child.addEventListener("click", () => {
+  console.log("Child clicked");
+});
+
+button.addEventListener("click", () => {
+  console.log("Button clicked");
+});
+```
+
+**Output when you click the button:**
+```text
+Button clicked
+Child clicked
+Parent clicked
+```
+
+Because the event starts at the button and bubbles upward.
+
+### 2. Event Capturing
+
+Event capturing is the opposite of event bubbling. In event capturing, the event travels from the outermost parent down toward the target element.
+
+```javascript
+parent.addEventListener("click", () => {
+  console.log("Parent clicked");
+}, true);
+
+child.addEventListener("click", () => {
+  console.log("Child clicked");
+}, true);
+
+button.addEventListener("click", () => {
+  console.log("Button clicked");
+}, true);
+```
+
+**Output:**
+```text
+Parent clicked
+Child clicked
+Button clicked
+```
+
+The third argument `true` enables the capturing phase.
+
+### 3. Event Delegation
+
+Event delegation is a technique where we attach a single event listener to a parent element instead of attaching separate listeners to every child element. It works because of event bubbling.
+
+```html
+<ul id="fruits">
+  <li>Apple</li>
+  <li>Banana</li>
+  <li>Mango</li>
+  <li>Orange</li>
+</ul>
+```
+
+Instead of adding a click listener to every `li`, we add one listener to the parent `ul`.
+
+```javascript
+const fruits = document.getElementById("fruits");
+
+fruits.addEventListener("click", function (event) {
+  if (event.target.tagName === "LI") {
+    console.log(event.target.textContent);
+  }
+});
+```
+
+**Output when clicking Banana:**
+```text
+Banana
+```
+
+**How does it work?**
+
+1. User clicks on Banana.
+2. The click event occurs on the `li`.
+3. The event bubbles up to the parent `ul`.
+4. The parent listener catches the event.
+5. `event.target` identifies the actual clicked element.
+
+**Advantages of event delegation:**
+
+- Reduces the number of event listeners.
+- Can handle dynamically added child elements.
+- Makes code easier to maintain.
+- Can improve efficiency when handling many elements.
+
+### 4. Difference between All Three
+
+| Feature | Bubbling | Capturing | Delegation |
+| :--- | :--- | :--- | :--- |
+| Meaning | Event travels upward | Event travels downward | Parent handles child events |
+| Direction | Child → Parent | Parent → Child | Usually uses bubbling |
+| Purpose | Event propagation | Event propagation | Efficient event handling |
+| How to enable | Default for most events | Third argument `true` | Attach listener to parent |
+
+**Summary:** Event bubbling is when an event propagates from the target element to its parent elements. Event capturing is when an event propagates from the outer parent elements toward the target element. Event delegation is a technique where we attach a single event listener to a parent element to handle events from multiple child elements. Event delegation uses event bubbling and is useful for dynamically added elements.

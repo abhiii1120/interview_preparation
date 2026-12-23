@@ -23,3 +23,4 @@ This repo is for topics and interview questions.
 16. [What is the difference between `map`, `filter`, `reduce`, and `forEach`?](./Javascript/javascript.md#16-what-is-the-difference-between-map-filter-reduce-and-foreach)
 17. [What is Debouncing? What is Throttling? Where have you used them?](./Javascript/javascript.md#17-what-is-debouncing-what-is-throttling-where-have-you-used-them)
 18. [What is Currying in JavaScript?](./Javascript/javascript.md#18-what-is-currying-in-javascript)
+19. [What is Event Bubbling, Event Capturing, and Event Delegation in JavaScript?](./Javascript/javascript.md#19-what-is-event-bubbling-event-capturing-and-event-delegation-in-javascript)

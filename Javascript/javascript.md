@@ -1418,3 +1418,49 @@ This is a very common JavaScript interview question.
 | Exists on objects through inheritance from `Object.prototype` (as a legacy accessor) | Property of constructor functions |
 | Refers to an object's prototype | Used as the prototype for objects created with `new` |
 | Used to access an object's prototype | Used to define shared methods and properties |
+
+## 15. What are higher-order functions? Name some array methods that are higher-order functions.
+
+A higher-order function is a function that does at least one of the following:
+
+1. Takes another function as an argument.
+2. Returns another function as its result.
+
+In simple words, a function that works with other functions is called a higher-order function.
+
+Higher-order functions are commonly used in JavaScript, especially with array methods.
+
+**Example:**
+
+```javascript
+function greet(name) {
+  return `Hello ${name}`;
+}
+
+function processUser(callback) {
+  const result = callback("abhinay");
+  console.log(result);
+}
+
+processUser(greet); // Hello abhinay
+```
+
+**What's happening?**
+
+- `greet` is a function.
+- `processUser` accepts another function as an argument.
+- `callback` refers to the `greet` function.
+- `processUser` calls that function.
+
+Therefore, `processUser` is a higher-order function.
+
+### Array Methods That Are Higher-Order Functions
+
+The most commonly used higher-order array functions are:
+
+- `map()`
+- `filter()`
+- `reduce()`
+- `forEach()`
+- `find()`
+

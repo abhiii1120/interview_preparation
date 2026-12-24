@@ -1917,3 +1917,111 @@ const { add, subtract } = require("./math");
 | Strict mode | Automatically enabled | Not automatically enabled |
 
 **Summary:** ES Modules and CommonJS are module systems used to organize and share code between JavaScript files. ES Modules use `import` and `export`, whereas CommonJS uses `require()` and `module.exports`. ES Modules are the modern JavaScript standard and support static analysis and tree shaking. CommonJS was traditionally used in Node.js and loads modules synchronously.
+
+## 21. What are Generators and Iterators in JavaScript?
+
+Generators and iterators are JavaScript concepts that allow us to access values one at a time instead of getting all values at once.
+
+### 1. What is an Iterator?
+
+An iterator is an object that allows us to access elements one by one. An iterator must have a `next()` method, which returns an object containing two properties:
+- `value`: The current value.
+- `done`: Indicates whether iteration has finished.
+
+**Example:**
+
+```javascript
+const numbers = [10, 20, 30];
+
+const iterator = numbers[Symbol.iterator]();
+
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+```
+
+**Output:**
+```text
+{ value: 10, done: false }
+{ value: 20, done: false }
+{ value: 30, done: false }
+{ value: undefined, done: true }
+```
+
+### 2. What is a Generator?
+
+A generator is a special type of function that can pause its execution and resume it later. We create a generator using the `function*` syntax and use the `yield` keyword to pause execution.
+
+**Example:**
+
+```javascript
+function* numbers() {
+  yield 10;
+  yield 20;
+  yield 30;
+}
+
+const gen = numbers();
+
+console.log(gen.next());
+console.log(gen.next());
+console.log(gen.next());
+console.log(gen.next());
+```
+
+**Output:**
+```text
+{ value: 10, done: false }
+{ value: 20, done: false }
+{ value: 30, done: false }
+{ value: undefined, done: true }
+```
+
+**How does a generator work?**
+
+```javascript
+function* numbers() {
+  console.log("First");
+  yield 10;
+
+  console.log("Second");
+  yield 20;
+
+  console.log("Third");
+  yield 30;
+}
+
+const gen = numbers();
+
+console.log(gen.next());
+console.log(gen.next());
+```
+
+**Output:**
+```text
+First
+{ value: 10, done: false }
+
+Second
+{ value: 20, done: false }
+```
+
+**Notice something important:**
+
+1. Calling `numbers()` does not execute the function body immediately.
+2. The first `next()` starts execution.
+3. When JavaScript encounters `yield`, execution pauses.
+4. The next `next()` resumes execution from where it paused.
+
+### 3. Difference between Iterators and Generators
+
+| Feature | Iterator | Generator |
+| :--- | :--- | :--- |
+| Meaning | Object that produces values one by one | Special function that produces values one by one |
+| Creation | Usually created manually or through iterable objects | Using `function*` |
+| Main method | `next()` | `next()` |
+| Pausing execution | Manually implemented | Automatically pauses at `yield` |
+| Complexity | Can require more code | Usually simpler |
+
+**Summary:** An iterator is an object that implements the iterator protocol using a `next()` method. It returns an object containing `value` and `done` properties. A generator is a special function declared using `function*` that can pause and resume execution using the `yield` keyword. A generator automatically creates an iterator object, making it easier to implement custom iteration logic.

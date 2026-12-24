@@ -25,3 +25,4 @@ This repo is for topics and interview questions.
 18. [What is Currying in JavaScript?](./Javascript/javascript.md#18-what-is-currying-in-javascript)
 19. [What is Event Bubbling, Event Capturing, and Event Delegation in JavaScript?](./Javascript/javascript.md#19-what-is-event-bubbling-event-capturing-and-event-delegation-in-javascript)
 20. [What are ES Modules vs CommonJS in JavaScript?](./Javascript/javascript.md#20-what-are-es-modules-vs-commonjs-in-javascript)
+21. [What are Generators and Iterators in JavaScript?](./Javascript/javascript.md#21-what-are-generators-and-iterators-in-javascript)

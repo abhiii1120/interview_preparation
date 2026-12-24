@@ -1815,3 +1815,105 @@ Banana
 | How to enable | Default for most events | Third argument `true` | Attach listener to parent |
 
 **Summary:** Event bubbling is when an event propagates from the target element to its parent elements. Event capturing is when an event propagates from the outer parent elements toward the target element. Event delegation is a technique where we attach a single event listener to a parent element to handle events from multiple child elements. Event delegation uses event bubbling and is useful for dynamically added elements.
+
+## 20. What are ES Modules vs CommonJS in JavaScript?
+
+Both ES Modules (ESM) and CommonJS (CJS) are module systems in JavaScript. They allow us to split code into separate files and share functions, variables, classes, and objects between files.
+
+### 1. ES Modules (ESM)
+
+ES Modules are the standard JavaScript module system. They use `import` and `export` keywords. There are two main types of exports:
+
+#### a. Named Export
+
+`math.js`
+```javascript
+export function add(a, b) {
+  return a + b;
+}
+
+export function subtract(a, b) {
+  return a - b;
+}
+```
+
+`app.js`
+```javascript
+import { add, subtract } from "./math.js";
+
+console.log(add(1, 2)); // 3
+console.log(subtract(2, 1)); // 1
+```
+
+#### b. Default Export
+
+`math.js`
+```javascript
+export default function add(a, b) {
+  return a + b;
+}
+```
+
+`app.js`
+```javascript
+import add from "./math.js";
+
+console.log(add(1, 2)); // 3
+```
+
+- Named exports use curly braces `{}` when importing.
+- Default exports don't require curly braces.
+- A module can have multiple named exports but only one default export.
+
+### 2. CommonJS (CJS)
+
+CommonJS is a module system traditionally used in Node.js.
+
+It uses:
+- `require()` to import.
+- `module.exports` or `exports` to export.
+
+`math.js`
+```javascript
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+module.exports = {
+  add,
+  subtract,
+};
+```
+
+`app.js`
+```javascript
+const math = require("./math");
+
+console.log(math.add(10, 20)); // 30
+console.log(math.subtract(20, 10)); // 10
+```
+
+We can destructure the imported functions:
+
+```javascript
+const { add, subtract } = require("./math");
+```
+
+### 3. Difference between ES Modules and CommonJS
+
+| Feature | ES Modules (ESM) | CommonJS (CJS) |
+| :--- | :--- | :--- |
+| Import | `import` | `require()` |
+| Export | `export` | `module.exports` |
+| Loading | Static module structure | Traditionally runtime-based |
+| Loading behavior | Supports asynchronous loading | Traditionally synchronous |
+| Browser support | Supported natively | Not natively supported by browsers |
+| Node.js support | Supported | Supported |
+| Tree shaking | Better support | More limited |
+| Strict mode | Automatically enabled | Not automatically enabled |
+
+**Summary:** ES Modules and CommonJS are module systems used to organize and share code between JavaScript files. ES Modules use `import` and `export`, whereas CommonJS uses `require()` and `module.exports`. ES Modules are the modern JavaScript standard and support static analysis and tree shaking. CommonJS was traditionally used in Node.js and loads modules synchronously.

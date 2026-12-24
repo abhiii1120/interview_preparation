@@ -24,3 +24,4 @@ This repo is for topics and interview questions.
 17. [What is Debouncing? What is Throttling? Where have you used them?](./Javascript/javascript.md#17-what-is-debouncing-what-is-throttling-where-have-you-used-them)
 18. [What is Currying in JavaScript?](./Javascript/javascript.md#18-what-is-currying-in-javascript)
 19. [What is Event Bubbling, Event Capturing, and Event Delegation in JavaScript?](./Javascript/javascript.md#19-what-is-event-bubbling-event-capturing-and-event-delegation-in-javascript)
+20. [What are ES Modules vs CommonJS in JavaScript?](./Javascript/javascript.md#20-what-are-es-modules-vs-commonjs-in-javascript)

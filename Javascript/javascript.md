@@ -2186,3 +2186,85 @@ If no other strong reference to the original `user1` object exists, it becomes e
 | Iteration | No |
 
 It can be used for keeping track of visited objects.
+
+## 23. What is Memoization in JavaScript?
+
+Memoization is an optimization technique in which we store the results of expensive function calls and reuse those results when the same inputs occur again.
+
+In simple words, instead of calculating the same result again and again, we save the previous result and use it when needed.
+
+### 1. Without Memoization
+
+Consider this function:
+
+```javascript
+function square(num) {
+  console.log("calculating...");
+  return num * num;
+}
+
+console.log(square(5));
+console.log(square(5));
+console.log(square(5));
+```
+
+**Output:**
+```text
+calculating...
+25
+calculating...
+25
+calculating...
+25
+```
+
+Here, JavaScript calculates `5 * 5` every time, even though the input is the same.
+
+### 2. With Memoization
+
+Now let's optimize the function using memoization.
+
+```javascript
+function memoizeSquare() {
+  let cache = {};
+
+  return function (num) {
+    if (num in cache) {
+      console.log("Fetching from cache...");
+      return cache[num];
+    }
+
+    console.log("Calculating...");
+    const result = num * num;
+
+    cache[num] = result;
+    return result;
+  };
+}
+
+const square = memoizeSquare();
+
+console.log(square(5));
+console.log(square(5));
+console.log(square(5));
+```
+
+**Output:**
+```text
+Calculating...
+25
+Fetching from cache...
+25
+Fetching from cache...
+25
+```
+
+**Notice the difference:**
+
+- **First call:** It calculates the result and stores it in the cache.
+- **Second call:** It gets the result from the cache.
+- **Third call:** It also gets the result from the cache.
+
+It is used for expensive calls to avoid repeating complex calculations for the same input.
+
+**Summary:** Memoization is a JavaScript optimization technique where we store the results of previously executed function calls in a cache. When the same function is called again with the same input, we return the cached result instead of performing the calculation again. It improves performance, especially for expensive calculations and recursive functions.

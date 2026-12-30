@@ -27,3 +27,4 @@ This repo is for topics and interview questions.
 20. [What are ES Modules vs CommonJS in JavaScript?](./Javascript/javascript.md#20-what-are-es-modules-vs-commonjs-in-javascript)
 21. [What are Generators and Iterators in JavaScript?](./Javascript/javascript.md#21-what-are-generators-and-iterators-in-javascript)
 22. [What are `Map`, `Set`, `WeakMap`, and `WeakSet`?](./Javascript/javascript.md#22-what-are-map-set-weakmap-and-weakset)
+23. [What is Memoization in JavaScript?](./Javascript/javascript.md#23-what-is-memoization-in-javascript)

@@ -2025,3 +2025,164 @@ Second
 | Complexity | Can require more code | Usually simpler |
 
 **Summary:** An iterator is an object that implements the iterator protocol using a `next()` method. It returns an object containing `value` and `done` properties. A generator is a special function declared using `function*` that can pause and resume execution using the `yield` keyword. A generator automatically creates an iterator object, making it easier to implement custom iteration logic.
+
+## 22. What are `Map`, `Set`, `WeakMap`, and `WeakSet`?
+
+### 1. `Map`
+
+A `Map` is a collection of key-value pairs where keys can be of any data type. In a normal JavaScript object, keys are generally strings or symbols. But in a `Map`, keys can be numbers, strings, objects, functions, etc.
+
+**Example:**
+
+```javascript
+const map = new Map();
+
+map.set("name", "John");
+map.set("age", 25);
+map.set(100, "Employee ID");
+
+console.log(map.get("name")); // John
+console.log(map.get("age"));  // 25
+console.log(map.get(100));    // Employee ID
+```
+
+| Method | Purpose |
+| :--- | :--- |
+| `set(key, value)` | Adds or updates a value |
+| `get(key)` | Gets a value |
+| `has(key)` | Checks whether a key exists |
+| `delete(key)` | Deletes an entry |
+| `clear()` | Removes all entries |
+| `size` | Returns the number of entries |
+
+`Map` keys are unique.
+
+```javascript
+const map = new Map();
+
+map.set(5, "First");
+map.set(5, "Second");
+
+console.log(map.get(5)); // Second
+console.log(map.size);   // 1
+```
+
+When you add the same key again, its value gets updated. It does not create another entry.
+
+### 2. `Set`
+
+A `Set` is a collection of unique values. It does not allow duplicate values.
+
+**Example:**
+
+```javascript
+const set = new Set();
+
+set.add(10);
+set.add(20);
+set.add(30);
+set.add(10);
+
+console.log(set);
+```
+
+**Output:**
+```text
+Set(3) { 10, 20, 30 }
+```
+
+**Important `Set` methods:**
+
+| Method | Purpose |
+| :--- | :--- |
+| `add(value)` | Adds a value |
+| `has(value)` | Checks whether a value exists |
+| `delete(value)` | Deletes a value |
+| `clear()` | Removes all values |
+| `size` | Returns the number of unique values |
+
+### 3. `WeakMap`
+
+A `WeakMap` is similar to `Map`, but its keys must be objects or non-registered symbols, and it holds object keys weakly. The important concept here is garbage collection. If an object is used as a `WeakMap` key and there are no other strong references to that object, it can be garbage-collected.
+
+**Example:**
+
+```javascript
+const weakMap = new WeakMap();
+
+let user = {
+  name: "Abhinay",
+};
+
+weakMap.set(user, "user information");
+
+console.log(weakMap.get(user)); // user information
+
+user = null;
+```
+
+**Here:**
+- Initially, `user` refers to an object.
+- We use that object as a `WeakMap` key.
+- We set `user = null`.
+- If no other strong references to that object exist, it becomes eligible for garbage collection.
+- Its `WeakMap` entry can then be removed automatically.
+
+We cannot predict exactly when garbage collection happens.
+
+**Important `WeakMap` methods:**
+
+| Method | Available? |
+| :--- | :--- |
+| `set()` | Yes |
+| `get()` | Yes |
+| `has()` | Yes |
+| `delete()` | Yes |
+| `size` | No |
+| `clear()` | No |
+| Iteration | No |
+
+**Why doesn't `WeakMap` have `size` or iteration?**
+
+Because entries can disappear automatically during garbage collection, JavaScript does not expose a stable list of `WeakMap` entries.
+
+It can be used for storing caching information related to objects.
+
+### 4. `WeakSet`
+
+A `WeakSet` is similar to `Set`, but it stores only objects (and non-registered symbols) as weakly held values. It does not allow primitive values such as strings or numbers.
+
+**Example:**
+
+```javascript
+const weakSet = new WeakSet();
+
+let user1 = {
+  name: "Abhinay",
+};
+const user2 = {
+  name: "Abhi",
+};
+
+weakSet.add(user1);
+weakSet.add(user2);
+
+console.log(weakSet.has(user1)); // true
+
+user1 = null;
+```
+
+If no other strong reference to the original `user1` object exists, it becomes eligible for garbage collection.
+
+**Important `WeakSet` methods:**
+
+| Method | Available? |
+| :--- | :--- |
+| `add()` | Yes |
+| `has()` | Yes |
+| `delete()` | Yes |
+| `size` | No |
+| `clear()` | No |
+| Iteration | No |
+
+It can be used for keeping track of visited objects.

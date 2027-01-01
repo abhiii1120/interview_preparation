@@ -2348,3 +2348,55 @@ No, JavaScript automatically manages memory. We cannot directly tell the garbage
 
 **Summary:** Garbage collection in JavaScript is an automatic memory management process. JavaScript engines primarily use the mark-and-sweep algorithm. The garbage collector starts from root references, marks all reachable objects, and removes objects that are no longer reachable. This helps prevent unnecessary memory usage. However, memory leaks can still happen when unwanted references are retained.
 
+
+## 25. What is the difference between `null` and `undefined` in JavaScript?
+
+Both `null` and `undefined` represent the absence of a value, but there is an important difference between them.
+
+- `undefined` means a variable has been declared but hasn't been assigned a value.
+- `null` means we intentionally assign an empty value to a variable.
+
+### 1. Difference between `null` and `undefined`
+
+| Feature | `null` | `undefined` |
+| :--- | :--- | :--- |
+| Meaning | Intentionally empty value | Not assigned |
+| Type | `object` (historical JS quirk) | `undefined` |
+| Assigned by | Usually developer | Usually JavaScript |
+| Default value | Not automatic | Automatic for uninitialized variables |
+| Boolean conversion | `false` | `false` |
+
+### 2. Important JavaScript Interview Questions
+
+#### 1. What is the output?
+
+```javascript
+console.log(typeof null);
+console.log(typeof undefined);
+```
+
+**Output:**
+```text
+object
+undefined
+```
+
+`typeof null` returning `"object"` is a historical JavaScript bug that was kept for compatibility.
+
+#### 2. What is the difference between `==` and `===` here?
+
+```javascript
+console.log(null == undefined);
+console.log(null === undefined);
+```
+
+**Output:**
+```text
+true
+false
+```
+
+- `==` performs type coercion and considers `null` and `undefined` equal to each other.
+- `===` checks both type and value, so they are not equal.
+
+**Summary:** `undefined` means a variable has been declared but hasn't been assigned a value, whereas `null` is an intentional assignment that represents the absence of a value. Also, `typeof null` returns `"object"` due to a historical JavaScript quirk, while `typeof undefined` returns `"undefined"`.

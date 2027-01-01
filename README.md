@@ -29,3 +29,4 @@ This repo is for topics and interview questions.
 22. [What are `Map`, `Set`, `WeakMap`, and `WeakSet`?](./Javascript/javascript.md#22-what-are-map-set-weakmap-and-weakset)
 23. [What is Memoization in JavaScript?](./Javascript/javascript.md#23-what-is-memoization-in-javascript)
 24. [How does Garbage Collection work in JavaScript?](./Javascript/javascript.md#24-how-does-garbage-collection-work-in-javascript)
+25. [What is the difference between `null` and `undefined` in JavaScript?](./Javascript/javascript.md#25-what-is-the-difference-between-null-and-undefined-in-javascript)

@@ -2268,3 +2268,83 @@ Fetching from cache...
 It is used for expensive calls to avoid repeating complex calculations for the same input.
 
 **Summary:** Memoization is a JavaScript optimization technique where we store the results of previously executed function calls in a cache. When the same function is called again with the same input, we return the cached result instead of performing the calculation again. It improves performance, especially for expensive calculations and recursive functions.
+
+## 24. How does Garbage Collection work in JavaScript?
+
+Garbage Collection (GC) is an automatic memory management process in JavaScript. It identifies objects and values that are no longer reachable by your program and frees the memory they occupy.
+
+**In simple words:**
+
+When JavaScript no longer needs something, the garbage collector can clean up its memory automatically.
+
+### 1. Why do we need Garbage Collection?
+
+Whenever we create variables, objects, arrays, and functions, JavaScript uses memory to store them.
+
+**Example:**
+
+```javascript
+let user = {
+  name: "Abhi",
+  age: 22,
+};
+```
+
+JavaScript allocates memory for this object.
+
+Now suppose:
+
+```javascript
+let user = {
+  name: "Abhi",
+  age: 22,
+};
+
+user = null;
+```
+
+**What happens?**
+
+- Initially, `user` references the object.
+- When we assign `null`, `user` no longer references that object.
+- If nothing else references the object, it becomes eligible for garbage collection.
+- JavaScript reclaims its memory.
+
+### 2. How does Garbage Collection work?
+
+Modern JavaScript engines primarily use a technique called **mark-and-sweep**. It works in two main steps:
+
+- **Step 1:** The garbage collector starts from known entry points called roots, such as global objects and active execution contexts. It identifies all objects that can be reached from those roots.
+- **Step 2:** It identifies objects that were not marked as reachable and reclaims their memory.
+
+### 3. What is a Memory Leak?
+
+A memory leak happens when a program unintentionally keeps references to objects it no longer needs. Because those objects remain reachable, garbage collection cannot reclaim them.
+
+**Common causes include:**
+
+- Unnecessary global variables.
+- Event listeners that are never removed.
+- Timers that continue running unnecessarily.
+- Closures that retain references to large objects.
+
+**Example:**
+
+```javascript
+let users = [];
+
+function addUsers() {
+  users.push({
+    name: "John",
+  });
+}
+```
+
+Every time `addUsers()` runs, another object is added to the array. If the application keeps adding objects without removing ones it no longer needs, memory usage can grow.
+
+### 4. Does JavaScript have manual garbage collection?
+
+No, JavaScript automatically manages memory. We cannot directly tell the garbage collector to delete a particular object, though we can remove unnecessary references. This makes the object eligible for garbage collection if no other references exist.
+
+**Summary:** Garbage collection in JavaScript is an automatic memory management process. JavaScript engines primarily use the mark-and-sweep algorithm. The garbage collector starts from root references, marks all reachable objects, and removes objects that are no longer reachable. This helps prevent unnecessary memory usage. However, memory leaks can still happen when unwanted references are retained.
+

@@ -2400,3 +2400,111 @@ false
 - `===` checks both type and value, so they are not equal.
 
 **Summary:** `undefined` means a variable has been declared but hasn't been assigned a value, whereas `null` is an intentional assignment that represents the absence of a value. Also, `typeof null` returns `"object"` due to a historical JavaScript quirk, while `typeof undefined` returns `"undefined"`.
+
+## 26. What are template literals and tagged templates in JavaScript?
+
+Both are features of JavaScript that use backticks (`` ` ``) instead of normal single or double quotes.
+
+### 1. What are Template Literals?
+
+Template literals allow us to create strings using backticks and make it easier to:
+- Insert variables inside strings.
+- Write multiline strings.
+- Include expressions inside strings.
+- Format strings more easily.
+
+**Normal string vs template literal:**
+
+```javascript
+let name = "John";
+let age = 25;
+
+let message = "My name is " + name + " and I am " + age + " years old.";
+
+console.log(message);
+```
+
+**With template literals:**
+
+```javascript
+let name = "abhi";
+let age = 22;
+
+let message = `My name is ${name} and I am ${age} years old.`;
+
+console.log(message);
+```
+
+**Output:**
+```text
+My name is abhi and I am 22 years old.
+```
+
+### 2. What are Tagged Templates?
+
+Tagged templates are a more advanced feature. They allow us to pass a template literal to a function, which can process or modify the string before returning a result.
+
+**In simple words:**
+
+A tagged template is a template literal processed by a function.
+
+Let's understand with an example:
+
+```javascript
+function greeting(strings, name) {
+  console.log(strings);
+  console.log(name);
+}
+
+let user = "abhi";
+
+greeting`Hello ${user}, welcome!`;
+```
+
+**Output:**
+```text
+[ 'Hello ', ', welcome!' ]
+abhi
+```
+
+**Explanation:**
+- `strings` contains the static parts of the template.
+- `name` contains the interpolated value.
+- The function receives these separately and can process them.
+
+**Practical example of tagged templates:**
+
+```javascript
+function uppercase(strings, name) {
+  return `${strings[0]}${name.toUpperCase()}${strings[1]}`;
+}
+
+let user = "abhi";
+
+let result = uppercase`Hello ${user}, welcome`;
+console.log(result);
+```
+
+**Output:**
+```text
+Hello ABHI, welcome
+```
+
+**Explanation:**
+- `strings[0]` contains `"Hello "`.
+- `name` contains `"abhi"`.
+- `strings[1]` contains `", welcome"`.
+- `toUpperCase()` converts the name to uppercase.
+
+### 3. Difference between Template Literals and Tagged Templates
+
+| Template Literals | Tagged Templates |
+| :--- | :--- |
+| Create strings using backticks | Process template literals using a function |
+| Use `${}` for interpolation | Pass string parts and values to a function |
+| Used for string formatting | Used for customized string processing |
+| No special function required | Require a tag function |
+
+**Summary:**
+- **Template literals:** Template literals are a JavaScript feature that allows us to create strings using backticks. They support variable interpolation using `${}`, multiline strings, and JavaScript expressions.
+- **Tagged templates:** Tagged templates allow us to pass template literals to a function. The function receives static string parts and interpolated values separately, allowing us to process or customize the string.

@@ -30,3 +30,4 @@ This repo is for topics and interview questions.
 23. [What is Memoization in JavaScript?](./Javascript/javascript.md#23-what-is-memoization-in-javascript)
 24. [How does Garbage Collection work in JavaScript?](./Javascript/javascript.md#24-how-does-garbage-collection-work-in-javascript)
 25. [What is the difference between `null` and `undefined` in JavaScript?](./Javascript/javascript.md#25-what-is-the-difference-between-null-and-undefined-in-javascript)
+26. [What are template literals and tagged templates in JavaScript?](./Javascript/javascript.md#26-what-are-template-literals-and-tagged-templates-in-javascript)
